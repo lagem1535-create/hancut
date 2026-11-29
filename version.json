@@ -1,11 +1,12 @@
 {
-  "versionCode": 10,
-  "versionName": "1.5.1",
+  "versionCode": 11,
+  "versionName": "1.5.2",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 174796,
-  "sha256": "84e0be3a69c16e0b8b81654e050131b4bba399ec88b853a7202c738e206f0f91",
+  "size": 174795,
+  "sha256": "87f4711fcb96054445f98f0dfd3852f39f449181d550be5a676762b4b36c0037",
   "notes": [
-    "영상에서 한 장면 골라 넣기",
-    "버튼을 선 스타일로 정리"
+    "웹 창 위쪽 메뉴 접기/펴기",
+    "웹 창 위치 어긋남 수정",
+    "업데이트 확인 오류 수정"
   ]
 }
