@@ -1,0 +1,8 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
+  "size": 150152,
+  "sha256": "afa47789c2aa84efa1f563821881af3bd87695c10fac22647e54e672e27b9618",
+  "notes": ["앱 안에서 새 버전 확인·업데이트", "설정에서 자동 확인 켜고 끄기"]
+}
