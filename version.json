@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.2",
+  "versionCode": 9,
+  "versionName": "1.5.0",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 170698,
-  "sha256": "153eac0616af8eaafca00ace0f16aae9eb422b95d5f77de23ac88149f55d3ab5",
-  "notes": ["웹 창 디자인 개선", "웹 창 넓히기", "자주 쓰는 사이트 바로가기 추가"]
+  "size": 174795,
+  "sha256": "2387b0d5437b3219cada00f746bd3f151c26709b44ad947e887c06273277ccc7",
+  "notes": ["웹 창: 페이지 이미지 모아보기(여러 장 한 번에)", "북마크", "PC 화면 보기"]
 }
