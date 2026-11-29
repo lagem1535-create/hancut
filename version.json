@@ -4,5 +4,8 @@
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
   "size": 174796,
   "sha256": "84e0be3a69c16e0b8b81654e050131b4bba399ec88b853a7202c738e206f0f91",
-  "notes": "영상에서 한 장면 골라 넣기, 버튼을 선 스타일로 정리"
+  "notes": [
+    "영상에서 한 장면 골라 넣기",
+    "버튼을 선 스타일로 정리"
+  ]
 }
