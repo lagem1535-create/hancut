@@ -1,11 +1,10 @@
 {
-  "versionCode": 14,
-  "versionName": "1.5.5",
+  "versionCode": 15,
+  "versionName": "1.5.6",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
   "size": 174794,
-  "sha256": "42b7c6671b43c828a5611ea0e5648edb8105905523db693ecf86cbb02b812f9c",
+  "sha256": "8a581248df69e68679f1f65ec1a6a01766c04e2b679d699a093929ef2f460116",
   "notes": [
-    "새 작품 타일 표시 보정",
-    "윈도우 버전과 화면 맞춤"
+    "위쪽 수정 중 표시를 \"페이지 N\" 하나로 정리"
   ]
 }
