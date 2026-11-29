@@ -1,10 +1,12 @@
 {
-  "versionCode": 15,
-  "versionName": "1.5.6",
+  "versionCode": 16,
+  "versionName": "1.6.0",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 174794,
-  "sha256": "8a581248df69e68679f1f65ec1a6a01766c04e2b679d699a093929ef2f460116",
+  "size": 178892,
+  "sha256": "7c81a2809f9f09e120f95178b115617a8aa963fce048bbd0a027acfa72632ade",
   "notes": [
-    "위쪽 수정 중 표시를 \"페이지 N\" 하나로 정리"
+    ".hancut 작품 파일: 파일 앱에서 눌러 바로 열기",
+    "홈의 파일 열기, 작품 파일로 저장",
+    "컴퓨터 앱과 작품 주고받기"
   ]
 }
