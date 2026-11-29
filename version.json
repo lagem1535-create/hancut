@@ -1,12 +1,11 @@
 {
-  "versionCode": 11,
-  "versionName": "1.5.2",
+  "versionCode": 12,
+  "versionName": "1.5.3",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 174795,
-  "sha256": "87f4711fcb96054445f98f0dfd3852f39f449181d550be5a676762b4b36c0037",
+  "size": 174797,
+  "sha256": "d5c33eb9cd1ae69c8cd0f3ca73caad53a9629a1d39922a18d93a14835cba7e8e",
   "notes": [
-    "웹 창 위쪽 메뉴 접기/펴기",
-    "웹 창 위치 어긋남 수정",
-    "업데이트 확인 오류 수정"
+    "프레임 수정 자동 저장",
+    "수정 화면의 저장/취소를 완료 버튼으로 정리"
   ]
 }
