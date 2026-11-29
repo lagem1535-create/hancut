@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4.0",
+  "versionCode": 7,
+  "versionName": "1.4.1",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 170698,
-  "sha256": "53b0518cd809590e0d2a103e082603cf87fae6b0592dc940e26942eba831b62f",
-  "notes": ["오른쪽 AI 대화 사이드바 (글·음성)", "오른쪽 웹 창: 구글·유튜브에서 이미지 가져오기", "가져온 이미지를 그림으로 올릴지 대고 그릴지 선택"]
+  "size": 170700,
+  "sha256": "e2254d1c92b2ffcf28e72e4036fc91f9b1adab1d5235b91b7bdc0f3495f81d96",
+  "notes": ["AI 창 그라데이션 디자인", "왼쪽 도구 막대를 작게 줄임"]
 }
