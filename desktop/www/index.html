@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>한컷</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 작품 목록 -->
+  <section id="home" class="screen">
+    <header class="home-head">
+      <div class="wordmark">한컷</div>
+      <div class="home-head-right">
+        <button class="ib" id="homeSettings" aria-label="설정"></button>
+      </div>
+    </header>
+    <div class="home-sub" id="homeSub"></div>
+    <div class="home-grid" id="homeGrid"></div>
+  </section>
+
+  <!-- 편집기 -->
+  <section id="editor" class="screen hidden">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="ib" data-act="home" aria-label="작품 목록"></button>
+        <button class="title-btn" id="projTitle"></button>
+      </div>
+      <div class="tb-center">
+        <button class="ib" data-act="undo" aria-label="실행 취소"></button>
+        <button class="ib" data-act="redo" aria-label="다시 실행"></button>
+      </div>
+      <div class="tb-right">
+        <button class="ib lbl" data-panel="ref"><i></i><span>대고 그리기</span></button>
+        <button class="ib lbl" data-panel="onion"><i></i><span>어니언</span></button>
+        <button class="ib lbl" data-panel="layers"><i></i><span>레이어</span></button>
+        <button class="ib lbl" data-act="chat"><i></i><span>AI 대화</span></button>
+        <button class="ib lbl" data-act="web"><i></i><span>웹</span></button>
+        <button class="ib lbl" data-act="ai"><i></i><span>AI 편집</span></button>
+        <span class="tb-sep"></span>
+        <button class="ib" data-act="play" aria-label="재생"></button>
+        <button class="ib" data-act="export" aria-label="내보내기"></button>
+        <button class="ib" data-act="menu" aria-label="더보기"></button>
+      </div>
+    </header>
+
+    <div class="work">
+      <aside class="rail" id="rail">
+        <div class="rail-tools" id="railTools"></div>
+        <div class="rail-sep"></div>
+        <div class="vslider" id="sizeSlider" data-label="크기"><div class="vs-track"><div class="vs-fill"></div><div class="vs-thumb"></div></div><div class="vs-val"></div></div>
+        <div class="vslider" id="opacitySlider" data-label="불투명"><div class="vs-track"><div class="vs-fill"></div><div class="vs-thumb"></div></div><div class="vs-val"></div></div>
+        <div class="rail-sep"></div>
+        <button class="rail-btn" id="symBtn" aria-label="대칭"></button>
+        <div class="quick-colors" id="quickColors"></div>
+        <button class="color-well" id="colorWell" aria-label="색"><span></span></button>
+      </aside>
+
+      <div class="stage" id="stage">
+        <div class="mode-tag" id="modeTag" hidden></div>
+        <div class="viewport" id="viewport">
+          <div class="paper" id="paper"></div>
+          <div class="ref-wrap" id="refWrap"><img id="refImg" alt="" draggable="false"></div>
+          <canvas id="onion" class="onion"></canvas>
+          <div class="layer-stack" id="layerStack"></div>
+          <div class="grid-guide" id="gridGuide" hidden></div>
+          <svg class="vp-svg" id="vpSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="cursor" id="cursor" hidden></div>
+        <div class="flash" id="flash"></div>
+        <div class="edit-banner" id="editBanner" hidden></div>
+        <div class="ctxbar" id="ctxbar" hidden></div>
+        <div class="ref-bar" id="refBar" hidden></div>
+        <div class="hint" id="hint" hidden></div>
+        <button class="fit-btn" id="fitBtn" hidden></button>
+      </div>
+
+      <aside class="dock" id="dock" hidden>
+        <div class="dock-head">
+          <button class="dock-tab" data-tab="chat">AI 대화</button>
+          <button class="dock-tab" data-tab="web">웹</button>
+          <span class="spacer"></span>
+          <button class="ib" id="dockClose" aria-label="닫기"></button>
+        </div>
+        <div class="dock-body" id="dockChat"></div>
+        <div class="dock-body" id="dockWeb" hidden></div>
+      </aside>
+    </div>
+
+    <footer class="timeline" id="timeline">
+      <div class="tl-head">
+        <div class="tl-info" id="tlInfo"></div>
+        <div class="tl-actions" id="tlActions"></div>
+      </div>
+      <div class="tl-body">
+        <div class="tl-strip" id="strip"></div>
+        <div class="tl-shutter">
+          <button class="shutter" id="shutter" aria-label="촬영"><span class="sh-ring"></span><span class="sh-core"></span></button>
+          <button class="sh-label" id="shutterLabel" title="촬영 후 캔버스 처리 바꾸기">이어 그리기</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+</div>
+<div id="layer-root"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

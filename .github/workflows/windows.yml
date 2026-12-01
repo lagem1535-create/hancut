@@ -1,0 +1,31 @@
+name: windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Package Windows app
+        run: |
+          cd desktop
+          npm i --no-audit --no-fund --no-save @electron/packager@18
+          npx @electron/packager . Hancut --platform=win32 --arch=x64 --out=../dist --overwrite --asar --electron-version=33.4.11 --ignore='^/node_modules' --ignore='^/package-lock.json'
+          cd ..
+          D=$(ls -d dist/*win32-x64)
+          mv "$D" dist/Hancut
+          cp desktop/hancut-file-association.bat dist/Hancut/
+          VER=$(node -p "require('./desktop/package.json').version")
+          (cd dist && zip -qr -9 "../Hancut-Windows-$VER.zip" Hancut)
+          echo "VER=$VER" >> $GITHUB_ENV
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "windows-$VER" "Hancut-Windows-$VER.zip" --title "한컷 윈도우 $VER" --notes "압축을 풀고 Hancut 폴더의 Hancut.exe 를 실행하세요. hancut-file-association.bat 을 한 번 실행하면 .hancut 파일을 더블클릭해 열 수 있어요." || gh release upload "windows-$VER" "Hancut-Windows-$VER.zip" --clobber
