@@ -4,6 +4,7 @@ import { db, uid } from './db.js';
 import { saveProject, blobUrl, dropBlobUrl } from './store.js';
 import { iconEl } from './ui.js';
 import { fitToCanvas } from './ai.js';
+import { openTidy } from './refproc.js';
 
 const toBlob = (c, type = 'image/jpeg', q = 0.92) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('변환 실패')), type, q));
 
@@ -43,6 +44,7 @@ export class RefManager {
       h('span.rb-t', `참고 이미지${this.list.length > 1 ? ` ${this.state.index + 1}/${this.list.length}` : ''}`),
       sl, val,
       btn(st.visible ? 'eyeOff' : 'eye', st.visible ? '숨기기' : '보이기', () => this.set('visible', !st.visible)),
+      btn('wand', '다듬기', () => openTidy(this)),
       btn('fit', '위치', () => this.beginAdjust()),
       btn('trash', '삭제', async () => { await this.remove(this.state.index); toast('참고 이미지를 지웠어요'); }, 'del'),
     );
@@ -59,7 +61,7 @@ export class RefManager {
     if (!r) { this.img.removeAttribute('src'); this.tf = null; return; }
     if (!r.tf) r.tf = this.fitTf(r);
     this.tf = r.tf;
-    const u = await blobUrl(r.blobId);
+    const u = await blobUrl(r.procId || r.blobId);
     if (this.cur !== r) return;
     if (this.img.getAttribute('src') !== u) this.img.src = u;
     this.img.style.width = r.w + 'px'; this.img.style.height = r.h + 'px';
@@ -108,7 +110,8 @@ export class RefManager {
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     bmp.close && bmp.close();
-    const b = await toBlob(c);
+    const lossless = /png|webp|gif/.test(blob.type || '');
+    const b = lossless ? await toBlob(c, 'image/png') : await toBlob(c, 'image/jpeg', 0.95);
     const id = await db.putBlob(b);
     const r = { id: uid(), blobId: id, w: c.width, h: c.height, tf: null };
     this.list.push(r);
@@ -135,14 +138,14 @@ export class RefManager {
   async remove(i) {
     const r = this.list[i]; if (!r) return;
     this.list.splice(i, 1);
-    dropBlobUrl(r.blobId);
-    await db.delBlobs([r.blobId]);
+    dropBlobUrl(r.blobId); if (r.procId) dropBlobUrl(r.procId);
+    await db.delBlobs([r.blobId, r.procId].filter(Boolean));
     if (this.state.index >= this.list.length) this.state.index = Math.max(0, this.list.length - 1);
     await saveProject(this.ed.project);
     this.show();
   }
   async removeAll() {
-    const ids = this.list.map(r => r.blobId);
+    const ids = this.list.flatMap(r => [r.blobId, r.procId].filter(Boolean));
     ids.forEach(dropBlobUrl);
     this.list.splice(0);
     this.state.index = 0;

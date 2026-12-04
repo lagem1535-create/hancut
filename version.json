@@ -1,11 +1,12 @@
 {
-  "versionCode": 17,
-  "versionName": "1.6.1",
+  "versionCode": 18,
+  "versionName": "1.6.2",
   "apk": "https://raw.githubusercontent.com/lagem1535-create/hancut/main/hancut.apk",
-  "size": 178963,
-  "sha256": "dcb8dc90a7fdecb6a818d7a7a4928f35ca144994a1bd85b6eab1c7ffddb845e4",
+  "size": 187225,
+  "sha256": "080f71f4c3965da6407e094c951206ea8c5ad7521fcd9e762573ab10c4eab9ac",
   "notes": [
-    "컴퓨터 앱에서도 웹 창 사용",
-    "컴퓨터 앱에서 이미지 오른쪽 클릭으로 가져오기"
+    "대고 그리기 참고 이미지 \"다듬기\": 배경 지우기(자동·AI), 윤곽선만 남기기",
+    "웹/사진에서 가져온 참고 이미지의 배경 때문에 방해되던 문제 개선",
+    "참고 이미지 저장 화질 향상"
   ]
 }

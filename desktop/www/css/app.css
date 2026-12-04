@@ -670,3 +670,15 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px;
 .pcard { align-items: stretch; }
 .pcard .pthumb { width: 100%; box-sizing: border-box; }
 button.pcard.new { padding: 0; border: 0; background: transparent; text-align: left; font: inherit; color: inherit; }
+
+/* 참고 이미지 다듬기 창 */
+.ref-tidy { position: fixed; z-index: 80; top: 118px; left: 76px; width: 300px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.16); font-size: 13.5px; }
+.ref-tidy .rt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.ref-tidy .rt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; }
+.ref-tidy .rt-row input[type=range] { flex: 1; max-width: 150px; }
+.ref-tidy .rt-row input[type=checkbox] { width: 20px; height: 20px; }
+.ref-tidy .rt-seg { display: flex; gap: 4px; }
+.ref-tidy .rt-seg button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 4px 9px; font: inherit; font-size: 12.5px; color: var(--text-2); }
+.ref-tidy .rt-seg button.on { background: var(--text); color: #fff; border-color: var(--text); }
+.ref-tidy .rt-note { min-height: 18px; color: var(--text-2); font-size: 12.5px; padding: 4px 0; }
+.ref-tidy .rt-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }

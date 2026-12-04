@@ -10,7 +10,7 @@ function blobIdsOf(p, frames) {
   const add = id => id && ids.add(id);
   add(p.thumbId);
   (p.draft?.layers || []).forEach(l => add(l.blobId));
-  (p.refs || []).forEach(r => add(r.blobId));
+  (p.refs || []).forEach(r => { add(r.blobId); add(r.procId); });
   if (p.music) add(p.music.blobId);
   for (const f of frames) { add(f.flatId); add(f.thumbId); (f.layers || []).forEach(l => add(l.blobId)); }
   return [...ids];
@@ -97,7 +97,7 @@ export async function importProjectFile(file, onProgress) {
   if (names.has(p.name)) p.name += ' (가져옴)';
   p.thumbId = nb(p.thumbId);
   if (p.draft) for (const l of p.draft.layers || []) l.blobId = nb(l.blobId);
-  for (const r of p.refs || []) { r.id = uid(); r.blobId = nb(r.blobId); }
+  for (const r of p.refs || []) { r.id = uid(); r.blobId = nb(r.blobId); if (r.procId) r.procId = nb(r.procId) || null; }
   p.refs = (p.refs || []).filter(r => r.blobId);
   if (p.music) { p.music.blobId = nb(p.music.blobId); if (!p.music.blobId) p.music = null; }
   p.frameIds = [];

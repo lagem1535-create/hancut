@@ -63,7 +63,7 @@ export async function deleteProject(id) {
   const p = await getProject(id);
   if (!p) return;
   const frames = await db.byIndex('frames', 'projectId', id);
-  const ids = [p.thumbId, ...(p.draft?.layers || []).map(l => l.blobId), ...(p.refs || []).map(r => r.blobId)];
+  const ids = [p.thumbId, ...(p.draft?.layers || []).map(l => l.blobId), ...(p.refs || []).flatMap(r => [r.blobId, r.procId])].filter(Boolean);
   for (const f of frames) ids.push(...frameBlobIds(f));
   await db.delBlobs(ids);
   for (const f of frames) await db.del('frames', f.id);
@@ -86,7 +86,7 @@ export async function duplicateProject(id) {
   np.createdAt = np.updatedAt = Date.now();
   np.thumbId = await copyBlob(p.thumbId);
   for (const l of np.draft.layers) l.blobId = await copyBlob(l.blobId);
-  for (const r of np.refs) { r.id = uid(); r.blobId = await copyBlob(r.blobId); }
+  for (const r of np.refs) { r.id = uid(); r.blobId = await copyBlob(r.blobId); if (r.procId) r.procId = await copyBlob(r.procId); }
   np.frameIds = [];
   for (const f of frames) {
     const nf = structuredClone(f);
